@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Lung Cancer Detector</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">Lung Cancer Detector</div>
+      <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">Services</a></li>
+        <li><a href="#services">Contact</a></li>
+        <li><a href="#contact">How to use</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <form action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data">
+      <label>Age: <input type="number" name="age" value="45" min="1"></label>
+
+      <label>Smoker:
+        <select name="smoker">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </select>
+      </label>
+
+      <label>Pack-years (if smoker): <input type="number" name="pack_years" value="0" step="1"></label>
+
+      <label>Air Pollution (0-10): <input type="range" name="air_pollution" min="0" max="10" value="5"></label>
+
+      <label>Symptoms:</label>
+      <div class="checkboxes">
+        <label><input type="checkbox" name="symptoms" value="cough"> Persistent cough</label>
+        <label><input type="checkbox" name="symptoms" value="blood"> Coughing blood</label>
+        <label><input type="checkbox" name="symptoms" value="breath"> Shortness of breath</label>
+        <label><input type="checkbox" name="symptoms" value="weight"> Weight loss</label>
+      </div>
+
+      <label>Upload lung image (optional): <input type="file" name="image" accept="image/*"></label>
+
+      <button type="submit">Diagnose</button>
+    </form>
+
+    <p class="note">Please consult a doctor for personal medical advice.</p>
+  </div>
+</body>
+</html>
